@@ -44,6 +44,10 @@ class ApiTests(SimpleTestCase):
     def test_infeasible_is_422(self, _):
         r = self.client.get("/api/route/", {"start": "x", "finish": "y"})
         self.assertEqual(r.status_code, 422)
+
+    def test_invalid_json_body_is_400(self):
+        r = self.client.post("/api/route/", data="not json", content_type="application/json")
+        self.assertEqual(r.status_code, 400)
         
 
 def s(mile, price):
@@ -68,6 +72,9 @@ class PlannerTests(unittest.TestCase):
     def test_gap_too_big(self):
         with self.assertRaises(Infeasible):
             plan_fuel_stops([s(100, 3.0)], 1500)
+
+    def test_trip_exactly_at_range_needs_no_stop(self):
+        self.assertEqual(plan_fuel_stops([], 500), ([], 0.0))
 
 
 
