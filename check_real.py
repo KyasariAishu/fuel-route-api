@@ -1,8 +1,13 @@
+import os, django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "fuelroute.settings")
+django.setup()
+
 import numpy as np
-from routing.services import geocode, fetch_route
-from routing.geo import cumulative_miles, thin_route, stations_near_route
-from routing.stations import get_stations
+
+from routing.geo import cumulative_miles, stations_near_route, thin_route
 from routing.planner import plan_fuel_stops
+from routing.services import fetch_route, geocode
+from routing.stations import get_stations
 
 a, b = geocode("Chicago, IL"), geocode("Dallas, TX")
 coords, miles = fetch_route(a, b)
