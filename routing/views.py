@@ -9,7 +9,7 @@ from .planner import Infeasible
 from .services import LocationNotFound, RoutingError
 from .trip import build_plan
 
-MAP_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>Fuel route v2</title>
+MAP_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>Fuel route v3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>html,body,#map{height:100%;margin:0}
