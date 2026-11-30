@@ -35,7 +35,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write   # changed: CI must be allowed to push the tag update
       packages: write
     steps:
       - name: Get the code
@@ -55,3 +55,19 @@ jobs:
             -t "$IMAGE:$SHA" -t "$IMAGE:latest" .
           docker push "$IMAGE:$SHA"
           docker push "$IMAGE:latest"
+
+      # new step
+      - name: Update image tag in Kubernetes manifest
+        run: |
+          SHA=${GITHUB_SHA::7}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
+          sed -i "s|fuel-route-api:[a-z0-9]*|fuel-route-api:${SHA}|" k8s/deployment.yaml
+          if git diff --quiet; then
+            echo "Tag already up to date, nothing to commit."
+          else
+            git add k8s/deployment.yaml
+            git commit -m "ci: deploy image ${SHA}"
+            git push origin main
+          fi
