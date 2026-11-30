@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: app-env
+  namespace: fuel
+spec:
+  encryptedData:
+    NOMINATIM_EMAIL: AgCZDdKtaWe17IAM+rggID+MNaoS+Nn4LRVLCwoDoQQBqo9teAKEpCuEb7Fb85C/yY+FKiB3gyHyx8bXHC7rooSsBSW428RTr9sjMlpzTFyg1OKP0+Miv3DZSKFsq9D6VUHR7S1HPIKoyTodHyLtpFFxLeFIWgHyHtFEyak7EOx0pX5GePqpa7W0roMfAboFhdSBMvf4a4Lu9u69TnMSgMbM4YSqSdEsxzf5b2TEfDWahXUi/3OmoJ46oBAiW8NVrRtDZrjokoJJhhvE3ztZCQDydkBPuvIHcRTj32mt94SgSwp7CYruxAI/GKdj7gPQaDEYNHHA4SwI2KMl3EdGOwKPs+ek6B/TAZUbvj16ZBuTrMNR0fngh/jcK9aMQaApCtFdbAx0NE/uyaR3BJ9AF40ojJVqWazx9SM4LUm7CVdNEQJEZquaoYVDvXKoYjm9IAVxAy6oOk2ciYa/EuP2SjTwU+FiUjZ6pGa8jI8ijrrJ+ywxWiYqzQBzWKuSaAhLxFxHCnSqHokvmzaqJhb1iNodAEXBHKefZbloyexG5MHgiCnH8tNarOme/Ej1VCXZ49TK5otIXS8G3Vx8pFucKonOLH5kpWUmjJpib1kcnPPi3E7AMauDXXzD4wd/Am+CIxxf2zqsEqJyUhSLeSV3CQz5sCQAvduqZJQJESAbQb5gC2YIxk4kxloGvdBSEhjLWIjsTb2Bwqb35WcBnWgIwq17Gk3/Ps0=
+  template:
+    metadata:
+      name: app-env
+      namespace: fuel
