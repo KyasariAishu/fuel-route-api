@@ -19,7 +19,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: fuel-api
-          image: ghcr.io/kyasariaishu/fuel-route-api:dbf3c00
+          image: ghcr.io/kyasariaishu/fuel-route-api:5a430e9
           ports:
             - containerPort: 8000
           envFrom:
